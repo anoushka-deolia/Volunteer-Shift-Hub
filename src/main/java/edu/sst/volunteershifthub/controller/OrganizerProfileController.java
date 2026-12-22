@@ -1,7 +1,6 @@
 package edu.sst.volunteershifthub.controller;
 
-import edu.sst.volunteershifthub.dto.OrganizerProfileCreateRequest;
-import edu.sst.volunteershifthub.dto.OrganizerProfileResponse;
+import edu.sst.volunteershifthub.dto.*;
 import edu.sst.volunteershifthub.service.OrganizerProfileService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -33,5 +32,22 @@ public class OrganizerProfileController {
     @GetMapping("/{id}")
     public OrganizerProfileResponse findById(@PathVariable Long id) {
         return service.findById(id);
+    }
+
+    @PutMapping("/{id}")
+    public OrganizerProfileResponse replace(@PathVariable Long id,
+                                            @Valid @RequestBody OrganizerProfileReplaceRequest request) {
+        return service.replace(id, request);
+    }
+
+    @PatchMapping("/{id}")
+    public OrganizerProfileResponse patch(@PathVariable Long id,
+                                          @Valid @RequestBody OrganizerProfilePatchRequest request) {
+        return service.patch(id, request);
+    }
+
+    @GetMapping("/search")
+    public List<OrganizerProfileResponse> searchByTag(@RequestParam String tag) {
+        return service.searchByTag(tag);
     }
 }
